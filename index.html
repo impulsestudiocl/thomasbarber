@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es-CL" class="quieta">
+<head>
+<meta charset="utf-8">
+<title>Thomas Barber, barbería en Santiago de Chile</title>
+<meta name="claude:search" content="Página de una barbería de Santiago de Chile. El logo está pegado en un espejo 3D que una tijera quiebra al bajar. Un espejo mide la cara con la cámara o una foto, hace seis preguntas y dice los tres cortes que mejor quedan entre 70, con degradados y doce barbas. Cada uno abre Google Imágenes con gente que lo lleva. Se pide hora eligiendo un diente de una peineta, se practica un degradado sobre pelo dibujado con una máquina que se arrastra, y se toma un curso de barbería eligiendo grupo y sillón. Azul, blanco y rojo, letras anchas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Barbería de Thomas en Santiago de Chile: corte, degradado, barba con navaja y cursos de barbería. Pide tu hora y toma tu cupo en la misma página.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/frente.webp" as="image">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/secciones.css">
+<link rel="stylesheet" href="css/espejo.css">
+<link rel="stylesheet" href="css/cortes.css">
+<script>if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='con3d'</script>
+</head>
+<body>
+<a class="saltar" href="#reservar">Ir a pedir hora</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Thomas Barber, volver al inicio"><img src="img/letras.svg" alt="" width="821" height="350"></a>
+  <nav aria-label="Principal">
+    <a href="#servicios" class="ancho">Servicios</a>
+    <a href="#espejo">Tu corte</a>
+    <a href="#cursos">Cursos</a>
+    <a class="hora" href="#reservar">Reservar</a>
+  </nav>
+</header>
+
+<canvas id="lienzo" aria-hidden="true"></canvas>
+
+<main>
+  <section class="muro" id="inicio" aria-label="Thomas Barber">
+    <div class="ancla" id="servicios"></div>
+    <div class="fijo">
+      <h1 class="oculto">Thomas Barber, barbería en Santiago de Chile</h1>
+      <div class="portada" aria-hidden="true"><img src="img/logo.svg" alt="" width="821" height="737"></div>
+
+      <div class="pintura" id="dichos">
+        <div class="dicho derecha">
+          <h2>Todos salen mejor de lo que entraron.</h2>
+          <p>Primera vez o cliente de siempre, el mismo sillón.</p>
+        </div>
+        <div class="dicho izquierda">
+          <h2>Un espejo se cambia. Un buen barbero, no.</h2>
+          <p>Romper un espejo trae siete años de mala suerte. Un mal corte, un mes con gorro.</p>
+        </div>
+      </div>
+
+      <article class="pintura servicio" data-servicio="corte">
+        <img class="quieto" src="img/servicio-corte.webp" alt="Tijera frente a un pedazo de espejo" width="900" height="900" loading="lazy">
+        <h2>Corte</h2>
+        <p>Tijera arriba, máquina a los lados. O al revés, si tu pelo lo pide.</p>
+        <p class="precio" hidden></p>
+        <a class="boton blanco" href="#reservar" data-pide="corte">Reservar corte</a>
+      </article>
+      <article class="pintura servicio" data-servicio="degradado">
+        <img class="quieto" src="img/servicio-degradado.webp" alt="Máquina de cortar frente a un pedazo de espejo" width="900" height="900" loading="lazy">
+        <h2>Degradado</h2>
+        <p>De piel a largo sin que se note dónde cambia. Bajo, medio o alto.</p>
+        <p class="precio" hidden></p>
+        <a class="boton blanco" href="#reservar" data-pide="degradado">Reservar degradado</a>
+      </article>
+      <article class="pintura servicio" data-servicio="barba">
+        <img class="quieto" src="img/servicio-barba.webp" alt="Navaja frente a un pedazo de espejo" width="900" height="900" loading="lazy">
+        <h2>Barba</h2>
+        <p>Perfilada con navaja, para que el borde quede limpio de verdad.</p>
+        <p class="precio" hidden></p>
+        <a class="boton blanco" href="#reservar" data-pide="barba">Reservar barba</a>
+      </article>
+
+    </div>
+    <div class="encima" aria-hidden="true"><p class="cuidado">Baja con cuidado</p></div>
+  </section>
+
+  <section class="mirate" id="espejo" data-tono="noche" data-estado="espera" aria-labelledby="t-espejo">
+    <div class="tocador">
+      <div class="marco" id="marco">
+        <video id="video" playsinline muted aria-hidden="true" tabindex="-1"></video>
+        <canvas id="vidrio" aria-hidden="true"></canvas>
+        <div class="abajo"><p id="orden" role="status"></p><div id="mandos"></div></div>
+      </div>
+      <div class="lado">
+        <div id="entrada">
+          <h2 id="t-espejo">¿Qué corte te queda?</h2>
+          <p>Mírate al espejo o sube una foto, y responde seis preguntas. Te decimos los tres cortes que mejor te quedan, con fotos de gente que los lleva y cómo pedirlos.</p>
+          <p>Tu foto no sale de tu equipo: se mide ahí mismo y se borra al cerrar la página.</p>
+          <div class="otros"><button type="button" class="enlace" id="a-mano">Seguir sin foto</button><button type="button" class="enlace" id="ejemplo">Probar con una cara de ejemplo</button></div>
+        </div>
+        <div id="ficha" hidden></div>
+      </div>
+    </div>
+    <div id="cortes" hidden></div>
+  </section>
+
+  <section class="cursos" id="cursos" data-tono="clara">
+    <div class="degradado">
+      <canvas id="pelo" tabindex="-1" role="img" aria-label="Pelo con un degradado de la 4 a la 0. Al tomar la máquina se corta arrastrando o con las flechas del teclado"></canvas>
+      <canvas id="motas" aria-hidden="true"></canvas>
+      <div class="linea" aria-hidden="true"></div>
+      <div id="maquina" aria-hidden="true"><img src="img/maquina-mano.webp" alt="" width="249" height="760"><b>4</b></div>
+      <ol class="numeros" aria-label="Números de la máquina y largo del pelo">
+        <li><button type="button" value="4" aria-pressed="false"><b>4</b> 13 mm</button></li>
+        <li><button type="button" value="3" aria-pressed="false"><b>3</b> 10 mm</button></li>
+        <li><button type="button" value="2" aria-pressed="false"><b>2</b> 6 mm</button></li>
+        <li><button type="button" value="1" aria-pressed="false"><b>1</b> 3 mm</button></li>
+        <li><button type="button" value="0" aria-pressed="false"><b>0</b> piel</button></li>
+      </ol>
+      <button type="button" class="boton rojo" id="toma">Tomar la máquina</button>
+    </div>
+    <div class="tablero">
+      <p id="dice" role="status"></p>
+      <p id="nota" hidden></p>
+      <div><button type="button" class="boton rojo" id="revisa">Revisar</button><button type="button" class="boton negro" id="denuevo">De nuevo</button><button type="button" class="enlace" id="salir">Salir</button></div>
+    </div>
+    <div class="clase">
+      <h2>Ahora también enseña.</h2>
+      <div class="detalle">
+        <p>Eso de arriba es un degradado: cada número es un peine de la máquina y cada peine, un largo. Toma la máquina y haz el tuyo. Es la primera lección, y es gratis.</p>
+        <p>El resto se aprende en la barbería, con pelo de verdad. Elige tu curso y toma tu sillón aquí mismo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="oferta" data-tono="roja" aria-labelledby="t-oferta">
+    <h2 id="t-oferta">Elige por dónde partir.</h2>
+    <div id="elige-curso" role="radiogroup" aria-labelledby="t-oferta"></div>
+  </section>
+  <section class="curso" id="curso" data-tono="clara" aria-labelledby="t-curso"></section>
+
+  <section class="vuelta" aria-labelledby="t-sigue">
+    <div class="fijo">
+      <div class="portada" aria-hidden="true"><img src="img/pelo.svg" alt="" width="396" height="309"></div>
+    </div>
+    <div class="encima">
+      <div class="invita">
+        <h2 id="t-sigue">¿Quién sigue?</h2>
+        <a class="boton blanco" href="#reservar" id="a-reservar">Elegir mi hora</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="agenda" id="reservar" data-tono="azul" aria-labelledby="t-agenda">
+    <form id="f-hora" novalidate>
+      <div class="que-dia">
+        <div>
+          <h2 id="t-agenda">Pide tu hora.</h2>
+          <div id="servicios-lista" role="radiogroup" aria-label="Servicio"></div>
+          <div class="parte" hidden><p id="t-altos">¿Dónde parte el degradado?</p><div id="altos" role="radiogroup" aria-labelledby="t-altos"></div><p class="duda">¿No sabes cuál? <a href="#espejo">Mídete en el espejo</a></p></div>
+        </div>
+        <div class="calendario">
+          <h3 id="mes"></h3>
+          <div id="dias" role="radiogroup" aria-label="Día"></div>
+        </div>
+      </div>
+      <div class="del-dia"><h3 id="t-dia"></h3><p><span id="libres" role="status"></span>. Cada diente es una hora; los quebrados ya tienen dueño.</p></div>
+      <div id="peinetas" role="radiogroup" aria-labelledby="t-dia"></div>
+      <div class="tarjeta" id="tarjeta">
+        <div class="talon"><img src="img/letras.svg" alt="Thomas Barber" width="821" height="350"><div id="talon" aria-live="polite"></div></div>
+        <div class="campos" id="campos"></div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div><h2>Horario</h2><dl id="horario"></dl></div>
+  <div><h2>Dónde</h2><p id="donde"></p></div>
+  <div><h2>Síguelo</h2><p><a href="https://www.instagram.com/thomas._barber._/" id="ig">@thomas._barber._</a></p></div>
+  <p class="firma">Página de <a href="https://impulsestudio.cl/">Impulse Studio</a></p>
+</footer>
+<script type="module" src="js/pagina.js" onerror="document.documentElement.className='quieta'"></script>
+</body>
+</html>
